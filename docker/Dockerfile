@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM ghcr.io/linuxserver/baseimage-alpine-nginx:3.24@sha256:4f4d95890d8f2530308fb4a24fd95e1935f96a13654512babb54535c77b4200c
+FROM ghcr.io/linuxserver/baseimage-alpine-nginx:3.24@sha256:02e0694a34641d0015b557746a83a731c8f190fe0ba013d7e338d34801f4e5a0
 ARG TARGETARCH
 ENV TARGETARCH=${TARGETARCH}
 
