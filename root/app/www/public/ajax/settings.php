@@ -540,6 +540,13 @@ if ($_POST['m'] == 'init') {
                         <td class="bg-secondary">Automatically try to prune all orphan images daily</td>
                     </tr>
                     <tr class="border border-dark border-top-0 border-start-0 border-end-0">
+                        <td class="bg-secondary" scope="row">Keep image label</td>
+                        <td class="bg-secondary">
+                            <input class="form-control" type="text" id="globalSetting-autoPruneKeepLabel" placeholder="com.example.keep=true" value="<?= htmlspecialchars($settingsTable['autoPruneKeepLabel'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                        </td>
+                        <td class="bg-secondary">The image prune skips images with this label (key or key=value). Leave empty to skip none.</td>
+                    </tr>
+                    <tr class="border border-dark border-top-0 border-start-0 border-end-0">
                         <td class="bg-secondary" scope="row">Orphan volumes</t>
                         <td class="bg-secondary">
                             <input class="form-check-input" type="checkbox" id="globalSetting-autoPruneVolumes" <?= $settingsTable['autoPruneVolumes'] ? 'checked' : '' ?>>
@@ -825,6 +832,12 @@ if ($_POST['m'] == 'saveGlobalSettings') {
         }
 
         $newSettings[$key] = trim($val);
+    }
+
+    //-- PRUNE KEEP LABEL VALIDATION
+    if (!empty($newSettings['autoPruneKeepLabel']) && !preg_match(PRUNE_KEEP_LABEL_PATTERN, $newSettings['autoPruneKeepLabel'])) {
+        echo json_encode(['error' => 'Keep image label must be a key or key=value (letters, numbers and . _ / - only, plus : in the value)']);
+        exit;
     }
 
     //-- BASE URL VALIDATION

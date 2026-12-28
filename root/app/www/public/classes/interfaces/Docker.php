@@ -42,7 +42,7 @@ interface DockerSock
     //-- IMAGE SPECIFIC
     public const REMOVE_IMAGE    = '/usr/bin/docker image rm %s';
     public const PULL_IMAGE      = '/usr/bin/docker image pull %s';
-    public const PRUNE_IMAGE     = '/usr/bin/docker image prune -af';
+    public const PRUNE_IMAGE     = '/usr/bin/docker image prune -af%s';
     public const DIGEST_IMAGE_ID = '/usr/bin/docker image ls --digests --format \'{{.ID}}|{{.Digest}}\' | grep %s';
     public const IMAGE_HASH      = '/usr/bin/docker image inspect %s --format \'{{.ID}}\'';
     //-- VOLUME SPECIFIC

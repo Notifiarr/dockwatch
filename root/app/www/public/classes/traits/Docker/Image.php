@@ -21,9 +21,20 @@ trait Image
         return $this->shell->exec($cmd . ' 2>&1');
     }
 
-    public function pruneImage()
+    public function pruneImage($keepLabel = '')
     {
-        $cmd = DockerSock::PRUNE_IMAGE;
+        $filter = '';
+
+        if ($keepLabel != '') {
+            //-- NEVER PRUNE WITHOUT THE FILTER THE USER ASKED FOR
+            if (!preg_match(PRUNE_KEEP_LABEL_PATTERN, $keepLabel)) {
+                return 'Image prune skipped, invalid keep label';
+            }
+
+            $filter = ' --filter ' . escapeshellarg('label!=' . $keepLabel);
+        }
+
+        $cmd = sprintf(DockerSock::PRUNE_IMAGE, $filter);
         return $this->shell->exec($cmd . ' 2>&1');
     }
 
