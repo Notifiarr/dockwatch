@@ -158,6 +158,9 @@ $skipContainerActions = [
     'cloudflareddns'        //-- REVERSE PROXY
 ];
 
+//-- IMAGE PRUNE KEEP LABEL: KEY OR KEY=VALUE
+define('PRUNE_KEEP_LABEL_PATTERN', '/^[a-zA-Z0-9][a-zA-Z0-9._\/-]*(=[a-zA-Z0-9._\/:-]+)?$/D');
+
 //-- CONTAINER GUI
 define('LOCAL_GUI', '{protocol}://{url}:{port}');
 define('RP_SUB_GUI', '{protocol}://{container}.{url}');
